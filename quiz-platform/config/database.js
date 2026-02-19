@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 // MongoDB Connection Setup
 const connectDB = async () => {
   try {
-    // MongoDB Atlas Connection (Cloud-based, no installation needed)
+    // MongoDB Atlas Connection (Cloud-based)
     // Connection string is set in environment or hardcoded here
     const mongoURI = process.env.MONGO_URI || 'mongodb+srv://ayush1si22ad005_db_user:PzPi6Z6NTORSBX81@cluster0.pudlycd.mongodb.net/quiz-platform?retryWrites=true&w=majority';
     

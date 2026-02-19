@@ -5,8 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Create Quiz</title>
   <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    .navbar .user-info { display: flex; align-items: center; gap: 20px; }
+    .navbar .logout-btn {
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid white;
+      border-radius: 5px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+    .navbar .logout-btn:hover { background: white; color: #667eea; }
+  </style>
 </head>
 <body>
+  <% if (fullname) { %>
+  <div class="navbar">
+    <div class="user-info">
+      <div>
+        <div>Welcome, <strong><%= fullname %></strong></div>
+      </div>
+    </div>
+    <div>
+      <a href="/" class="logout-btn" style="text-decoration: none; display: inline-block; margin-right: 10px;">🏠 Home</a>
+      <a href="/logout" class="logout-btn">🚪 Logout</a>
+    </div>
+  </div>
+  <% } %>
+
   <div class="container">
     <h1>✏️ Create a New Quiz</h1>
 
@@ -31,13 +72,13 @@
         required
       />
 
-      <button type="button" onclick="generateQuestionFields()">
-        Generate Question Fields
+      <button type="button" onclick="generateQuestionFields()" class="btn" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); margin-bottom: 20px;">
+        ⚙️ Generate Question Fields
       </button>
 
       <div id="questionsContainer"></div>
 
-      <button type="submit" class="btn-success">💾 Create Quiz</button>
+      <button type="submit" class="btn-success" style="margin-top: 20px; width: 100%; padding: 15px;">💾 Create Quiz</button>
     </form>
 
     <a href="/" class="btn btn-secondary" style="margin-top: 20px">← Back to Home</a>
@@ -57,16 +98,16 @@
         const questionDiv = document.createElement('div');
         questionDiv.className = 'question-card';
         questionDiv.innerHTML = `
-          <h3>Question ${i + 1}</h3>
+          <h3 style="margin-top: 0; color: #667eea;">Question ${i + 1}</h3>
           
-          <label>Question Text:</label>
+          <label><strong>Question Text:</strong></label>
           <textarea 
             name="questionText_${i}" 
             required 
             placeholder="Enter question text"
           ></textarea>
 
-          <label>Option A:</label>
+          <label><strong>Option A:</strong></label>
           <input 
             type="text" 
             name="option_${i}_0" 
@@ -74,7 +115,7 @@
             placeholder="Option A"
           />
 
-          <label>Option B:</label>
+          <label><strong>Option B:</strong></label>
           <input 
             type="text" 
             name="option_${i}_1" 
@@ -82,7 +123,7 @@
             placeholder="Option B"
           />
 
-          <label>Option C:</label>
+          <label><strong>Option C:</strong></label>
           <input 
             type="text" 
             name="option_${i}_2" 
@@ -90,7 +131,7 @@
             placeholder="Option C"
           />
 
-          <label>Option D:</label>
+          <label><strong>Option D:</strong></label>
           <input 
             type="text" 
             name="option_${i}_3" 
@@ -98,7 +139,7 @@
             placeholder="Option D"
           />
 
-          <label>Correct Answer (select one):</label>
+          <label><strong>✓ Correct Answer (select one):</strong></label>
           <select name="correctAnswer_${i}" required>
             <option value="">-- Select correct option --</option>
             <option value="0">Option A</option>

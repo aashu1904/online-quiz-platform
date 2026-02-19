@@ -4,21 +4,34 @@ const Attempt = require('../models/Attempt');
 
 const router = express.Router();
 
+// ==================== AUTHENTICATION MIDDLEWARE ====================
+// Middleware to check if user is authenticated
+const isAuthenticated = (req, res, next) => {
+  if (!req.session.userId) {
+    return res.redirect('/login');
+  }
+  next();
+};
+
 // ==================== HOME PAGE ====================
 // GET / - Display home page with all options
 router.get('/', (req, res) => {
+  // If not logged in, redirect to login
+  if (!req.session.userId) {
+    return res.redirect('/login');
+  }
   res.render('index');
 });
 
 // ==================== CREATE QUIZ ====================
 // GET /create - Display form to create a new quiz
-router.get('/create', (req, res) => {
+router.get('/create', isAuthenticated, (req, res) => {
   res.render('create');
 });
 
 // POST /create - Handle quiz creation
 // Saves the quiz to MongoDB
-router.post('/create', async (req, res) => {
+router.post('/create', isAuthenticated, async (req, res) => {
   try {
     const { title, questionCount } = req.body;
     const questions = [];
@@ -60,7 +73,7 @@ router.post('/create', async (req, res) => {
 
 // ==================== LIST ALL QUIZZES ====================
 // GET /quizzes - Display all available quizzes
-router.get('/quizzes', async (req, res) => {
+router.get('/quizzes', isAuthenticated, async (req, res) => {
   try {
     const quizzes = await Quiz.find();
     res.render('quizzes', { quizzes });
@@ -72,7 +85,7 @@ router.get('/quizzes', async (req, res) => {
 
 // ==================== ATTEMPT QUIZ ====================
 // GET /quiz/:id - Display quiz questions for attempting
-router.get('/quiz/:id', async (req, res) => {
+router.get('/quiz/:id', isAuthenticated, async (req, res) => {
   try {
     const quiz = await Quiz.findById(req.params.id);
     if (!quiz) {
@@ -87,14 +100,15 @@ router.get('/quiz/:id', async (req, res) => {
 
 // POST /submit/:id - Process quiz submission and calculate score
 // Score calculation happens in backend for security
-router.post('/submit/:id', async (req, res) => {
+router.post('/submit/:id', isAuthenticated, async (req, res) => {
   try {
     const quiz = await Quiz.findById(req.params.id);
     if (!quiz) {
       return res.status(404).send('Quiz not found');
     }
 
-    const { username } = req.body;
+    // Use fullname from session instead of form input
+    const username = req.session.fullname;
     let score = 0;
 
     // Calculate score by comparing user answers with correct answers
@@ -134,17 +148,12 @@ router.post('/submit/:id', async (req, res) => {
 });
 
 // ==================== VIEW PAST ATTEMPTS ====================
-// GET /attempts - Display form to enter username and view past attempts
-router.get('/attempts', (req, res) => {
-  res.render('attempts');
-});
-
-// POST /attempts - Fetch and display all past attempts for a username
-router.post('/attempts', async (req, res) => {
+// GET /attempts - Display past attempts for logged-in user
+router.get('/attempts', isAuthenticated, async (req, res) => {
   try {
-    const { username } = req.body;
+    const username = req.session.fullname;
 
-    // Fetch all attempts for the given username
+    // Fetch all attempts for the logged-in user
     // Populate quiz details for better display
     const userAttempts = await Attempt.find({ username }).populate('quizId');
 
