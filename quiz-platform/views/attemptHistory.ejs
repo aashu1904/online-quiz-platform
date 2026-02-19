@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attempt History</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Attempt History</h1>
+    <p style="color: #7f8c8d; margin-bottom: 20px">
+      User: <strong><%= username %></strong>
+    </p>
+
+    <% if (attempts.length === 0) { %>
+    <div class="info-message">
+      No attempts found for "<%= username %>". Start taking quizzes now!
+    </div>
+    <% } else { %>
+    <p style="margin-bottom: 20px; color: #7f8c8d">
+      Total Attempts: <strong><%= attempts.length %></strong>
+    </p>
+
+    <!-- Display attempts in a table -->
+    <table class="attempt-table">
+      <thead>
+        <tr>
+          <th>Quiz Name</th>
+          <th>Score</th>
+          <th>Percentage</th>
+          <th>Date</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% attempts.forEach(attempt => { %> <%
+        const percentage = Math.round(
+          (attempt.score / attempt.totalQuestions) * 100
+        );
+        const status = percentage >= 50 ? "Pass" : "Fail";
+        %>
+        <tr>
+          <td><%= attempt.quizId.title %></td>
+          <td><%= attempt.score %>/<%= attempt.totalQuestions %></td>
+          <td><%= percentage %>%</td>
+          <td><%= new Date(attempt.date).toLocaleDateString() %></td>
+          <td>
+            <span style="font-weight: bold; color: <%= status === 'Pass' ? '#27ae60' : '#e74c3c' %>">
+              <%= status %>
+            </span>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+    <% } %>
+
+    <!-- Navigation buttons -->
+    <div style="margin-top: 30px">
+      <a href="/attempts" class="btn btn-secondary">
+        🔍 Search Another User
+      </a>
+      <a href="/" class="btn btn-secondary">
+        🏠 Back to Home
+      </a>
+    </div>
+  </div>
+</body>
+</html>

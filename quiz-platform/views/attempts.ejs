@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View Past Attempts</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📊 View Your Past Attempts</h1>
+
+    <p style="color: #7f8c8d; margin-bottom: 20px">
+      Enter your name to see all your previous quiz attempts and scores.
+    </p>
+
+    <form method="POST" action="/attempts">
+      <label for="username"><strong>Your Name:</strong></label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Enter your name or roll number"
+        required
+      />
+
+      <button type="submit" class="btn-success">
+        🔍 Search Attempts
+      </button>
+    </form>
+
+    <a href="/" class="btn btn-secondary" style="margin-top: 20px">← Back to Home</a>
+  </div>
+</body>
+</html>

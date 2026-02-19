@@ -1,0 +1,360 @@
+/* ==================== GLOBAL STYLES ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ==================== CONTAINER STYLES ==================== */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: white;
+  margin-top: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== HEADER STYLES ==================== */
+h1 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  text-align: center;
+  border-bottom: 3px solid #3498db;
+  padding-bottom: 15px;
+}
+
+h2 {
+  color: #34495e;
+  margin-top: 20px;
+  margin-bottom: 15px;
+  font-size: 1.4em;
+}
+
+h3 {
+  color: #34495e;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-size: 1.1em;
+}
+
+/* ==================== FORM STYLES ==================== */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+input[type='text'],
+input[type='number'],
+textarea,
+select {
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+input[type='text']:focus,
+input[type='number']:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+/* ==================== BUTTON STYLES ==================== */
+button,
+.btn,
+a.btn {
+  padding: 10px 20px;
+  margin-top: 10px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+a.btn:hover {
+  background-color: #2980b9;
+}
+
+button:active,
+.btn:active,
+a.btn:active {
+  transform: scale(0.98);
+}
+
+/* Button variants */
+.btn-success {
+  background-color: #27ae60;
+}
+
+.btn-success:hover {
+  background-color: #229954;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+}
+
+.btn-danger:hover {
+  background-color: #c0392b;
+}
+
+.btn-secondary {
+  background-color: #95a5a6;
+}
+
+.btn-secondary:hover {
+  background-color: #7f8c8d;
+}
+
+/* ==================== LIST STYLES ==================== */
+ul {
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+/* ==================== QUIZ DISPLAY STYLES ==================== */
+.quiz-item,
+.question-card {
+  background-color: #ecf0f1;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-left: 4px solid #3498db;
+  border-radius: 4px;
+}
+
+.quiz-item:hover {
+  background-color: #d5dbdb;
+}
+
+.question-text {
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-size: 1.05em;
+  color: #2c3e50;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+}
+
+.option-label {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 8px;
+  background-color: white;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.option-label:hover {
+  background-color: #ecf0f1;
+}
+
+.option-label input[type='radio'] {
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+/* ==================== RESULT STYLES ==================== */
+.result-card {
+  text-align: center;
+  padding: 30px;
+  background-color: #ecf0f1;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.score-display {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #27ae60;
+  margin: 20px 0;
+}
+
+.percentage {
+  font-size: 1.5em;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.result-message {
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: 4px;
+  font-size: 1.1em;
+}
+
+.pass {
+  background-color: #d5f4e6;
+  color: #27ae60;
+  border-left: 4px solid #27ae60;
+  padding-left: 10px;
+}
+
+.fail {
+  background-color: #fadbd8;
+  color: #e74c3c;
+  border-left: 4px solid #e74c3c;
+  padding-left: 10px;
+}
+
+/* ==================== ATTEMPT HISTORY STYLES ==================== */
+.attempt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.attempt-table th {
+  background-color: #34495e;
+  color: white;
+  padding: 12px;
+  text-align: left;
+  border-bottom: 2px solid #2c3e50;
+  font-weight: 600;
+}
+
+.attempt-table td {
+  padding: 12px;
+  border-bottom: 1px solid #bdc3c7;
+}
+
+.attempt-table tr:hover {
+  background-color: #ecf0f1;
+}
+
+.attempt-table tr:nth-child(even) {
+  background-color: #f8f9f9;
+}
+
+/* ==================== HOME PAGE STYLES ==================== */
+.home-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-buttons .btn {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* ==================== NAVIGATION STYLES ==================== */
+.nav-link {
+  display: inline-block;
+  margin-right: 15px;
+  padding: 10px 15px;
+  background-color: #3498db;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.nav-link:hover {
+  background-color: #2980b9;
+}
+
+/* ==================== ALERT/MESSAGE STYLES ==================== */
+.success-message {
+  background-color: #d5f4e6;
+  color: #27ae60;
+  padding: 15px;
+  border-left: 4px solid #27ae60;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+.error-message {
+  background-color: #fadbd8;
+  color: #e74c3c;
+  padding: 15px;
+  border-left: 4px solid #e74c3c;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+.info-message {
+  background-color: #d6eaf8;
+  color: #3498db;
+  padding: 15px;
+  border-left: 4px solid #3498db;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 600px) {
+  .container {
+    padding: 10px;
+    margin-top: 10px;
+  }
+
+  h1 {
+    font-size: 1.5em;
+  }
+
+  button,
+  .btn {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+
+  .score-display {
+    font-size: 2em;
+  }
+
+  .attempt-table {
+    font-size: 0.9em;
+  }
+
+  .attempt-table th,
+  .attempt-table td {
+    padding: 8px;
+  }
+}

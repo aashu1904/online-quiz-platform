@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Result</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Quiz Result</h1>
+
+    <div class="result-card">
+      <h2><%= quizTitle %></h2>
+      <p style="color: #7f8c8d; margin-bottom: 15px">User: <strong><%= username %></strong></p>
+
+      <!-- Display score -->
+      <div class="score-display">
+        <%= score %>/<%= totalQuestions %>
+      </div>
+
+      <!-- Display percentage -->
+      <div class="percentage">
+        <%= percentage %>%
+      </div>
+
+      <!-- Pass/Fail message based on 50% threshold -->
+      <% if (percentage >= 50) { %>
+      <div class="result-message pass">
+        ✓ Congratulations! You passed the quiz.
+      </div>
+      <% } else { %>
+      <div class="result-message fail">
+        ✗ You did not pass the quiz. Try again!
+      </div>
+      <% } %>
+    </div>
+
+    <!-- Navigation buttons -->
+    <div style="text-align: center; margin-top: 20px">
+      <a href="/quizzes" class="btn">
+        📝 Attempt Another Quiz
+      </a>
+      <a href="/" class="btn btn-secondary">
+        🏠 Back to Home
+      </a>
+    </div>
+  </div>
+</body>
+</html>

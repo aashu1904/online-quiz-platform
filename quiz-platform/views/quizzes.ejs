@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Available Quizzes</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Available Quizzes</h1>
+
+    <% if (quizzes.length === 0) { %>
+    <div class="info-message">
+      No quizzes available. Please
+      <a href="/create">create a quiz</a>
+      first.
+    </div>
+    <% } else { %>
+    <p style="margin-bottom: 20px; color: #7f8c8d">
+      Total Quizzes: <strong><%= quizzes.length %></strong>
+    </p>
+
+    <% quizzes.forEach(quiz => { %>
+    <div class="quiz-item">
+      <h2><%= quiz.title %></h2>
+      <p><strong>Questions:</strong> <%= quiz.questions.length %></p>
+      <p><strong>Created:</strong> <%= new Date(quiz.createdAt).toLocaleDateString() %></p>
+      <a href="/quiz/<%= quiz._id %>" class="btn">
+        ▶️ Attempt This Quiz
+      </a>
+    </div>
+    <% }); %>
+    <% } %>
+
+    <a href="/" class="btn btn-secondary" style="margin-top: 20px">← Back to Home</a>
+  </div>
+</body>
+</html>

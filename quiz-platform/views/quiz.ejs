@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz - <%= quiz.title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📝 <%= quiz.title %></h1>
+    <p style="color: #7f8c8d; margin-bottom: 20px">
+      Total Questions: <strong><%= quiz.questions.length %></strong>
+    </p>
+
+    <form method="POST" action="/submit/<%= quiz._id %>">
+      <!-- Username field for recording attempt -->
+      <label for="username"><strong>Your Name:</strong></label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Enter your name or roll number"
+        required
+      />
+
+      <!-- Display all questions -->
+      <% quiz.questions.forEach((question, index) => { %>
+      <div class="question-card">
+        <div class="question-text">
+          Question <%= index + 1 %>: <%= question.questionText %>
+        </div>
+
+        <!-- Display 4 options for each question -->
+        <div class="options">
+          <% question.options.forEach((option, optionIndex) => { %>
+          <label class="option-label">
+            <input
+              type="radio"
+              name="answer_<%= index %>"
+              value="<%= optionIndex %>"
+              required
+            />
+            <span><%= option %></span>
+          </label>
+          <% }); %>
+        </div>
+      </div>
+      <% }); %>
+
+      <!-- Submit button for quiz attempt -->
+      <button type="submit" class="btn-success">
+        ✓ Submit Quiz
+      </button>
+    </form>
+
+    <a href="/quizzes" class="btn btn-secondary" style="margin-top: 20px">
+      ← Back to Quizzes
+    </a>
+  </div>
+
+  <script>
+    // Simple validation to ensure all questions are answered
+    document.querySelector('form').onsubmit = function (e) {
+      const questionCount = <%= quiz.questions.length %>;
+      for (let i = 0; i < questionCount; i++) {
+        const answered = document.querySelector(`input[name="answer_${i}"]:checked`);
+        if (!answered) {
+          alert(`Please answer Question ${i + 1}`);
+          e.preventDefault();
+          return false;
+        }
+      }
+    };
+  </script>
+</body>
+</html>
