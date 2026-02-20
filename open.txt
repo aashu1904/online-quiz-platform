@@ -1,0 +1,6 @@
+npx kill-port 3000
+cd "C:\Users\Ayush Prabhat\Desktop\CHIAC_Project\quiz-platform"
+
+npm run dev
+
+http://localhost:3000
